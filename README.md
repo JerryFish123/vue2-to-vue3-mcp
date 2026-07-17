@@ -1,16 +1,16 @@
-# v2v3（vue2-to-vue3-mcp）
+# v2v3-mcp（vue2-to-vue3-mcp）
 
 闭环 MCP：协助 **Vue 2 → Vue 3** 文件级一比一转换。默认 dry-run，可追溯、可回滚。
 
-**Cursor 配置名：`v2v3`**
+**Cursor 配置名：`v2v3-mcp`**
 
 短触发：
 
 ```text
-用 v2v3 MCP 把 vue2Demo（vue2）转换成 vue2Demo1（vue3）
+用 v2v3 MCP 把 vue2Demo（vue2）转换成 vue3Demo（vue3）
 ```
 
-正确流程：**扫描 Vue2 页面 → 选择题（Vite/组件库/状态/API/1:1）→ 再生成 Vue3**。  
+正确流程：**扫描 Vue2 页面 → 选择题（Vite/组件库/状态/API）→ 再生成 Vue3**。  
 详见 [PRODUCT.md](./PRODUCT.md)。
 
 - 目标：[GOALS.md](./GOALS.md)
@@ -33,7 +33,24 @@ npm run smoke
 
 ## Cursor
 
-参考 [mcp.cursor.example.json](./mcp.cursor.example.json)，把路径换成本机 `dist/index.js` 绝对路径。
+参考 [mcp.cursor.example.json](./mcp.cursor.example.json)，把路径换成本机 `dist/index.js` 绝对路径。服务器名使用 **`v2v3-mcp`**。
+
+也可：
+
+```bash
+npm i -g v2v3-mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "v2v3-mcp": {
+      "command": "npx",
+      "args": ["-y", "v2v3-mcp"]
+    }
+  }
+}
+```
 
 ## VS Code
 
@@ -43,6 +60,8 @@ npm run smoke
 
 ```bash
 node dist/index.js
+# 或
+npx v2v3-mcp
 ```
 
 按 MCP 协议 list/call tools；与 IDE 共用同一工具名。
@@ -62,6 +81,6 @@ node dist/index.js
 
 ## V1 边界
 
-- 保留 Options API；不自动 Vuex→Pinia；不自动 Element-UI→Plus
-- 无法安全一比一的模式（如 `$children`、filters）→ `NeedsReview` / blocked
+- 保留 Options API；业务+UIUX 还原度为硬约束
+- 无法安全一比一的模式 → `NeedsReview` / blocked
 - 未配置视觉对比时 **不**宣称 UIUX 已证明不变

@@ -46,7 +46,7 @@ function errorResult(err: unknown) {
 
 async function main(): Promise<void> {
   const server = new McpServer({
-    name: "v2v3",
+    name: "v2v3-mcp",
     version: "0.4.0",
   });
 

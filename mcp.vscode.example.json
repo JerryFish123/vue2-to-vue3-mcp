@@ -1,6 +1,6 @@
 {
-  "servers": {
-    "v2v3": {
+  "mcpServers": {
+    "v2v3-mcp": {
       "command": "node",
       "args": ["/ABS/PATH/TO/vue2-to-vue3-mcp/dist/index.js"]
     }

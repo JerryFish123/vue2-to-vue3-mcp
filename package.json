@@ -1,7 +1,7 @@
 {
-  "name": "vue2-to-vue3-mcp",
-  "version": "0.4.6",
-  "description": "v2v3 MCP: scan Vue2 pages → choice questions → generate Vue3 1:1 (business+UIUX)",
+  "name": "v2v3-mcp",
+  "version": "0.4.7",
+  "description": "v2v3-mcp: scan Vue2 pages → choice questions → generate Vue3 1:1 (business+UIUX)",
   "type": "module",
   "license": "MIT",
   "author": "JerryFish123",
@@ -21,9 +21,11 @@
     "vue3",
     "migration",
     "vite",
-    "cursor"
+    "cursor",
+    "v2v3-mcp"
   ],
   "bin": {
+    "v2v3-mcp": "dist/index.js",
     "vue2-to-vue3-mcp": "dist/index.js"
   },
   "main": "dist/index.js",
