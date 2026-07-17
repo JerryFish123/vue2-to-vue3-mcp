@@ -1,0 +1,12 @@
+# npm 只发布 files 白名单；再排除测试产物与源码
+src/
+dist/smoke.js
+dist/smoke.d.ts
+dist/smoke.js.map
+*.tgz
+.smoke-*
+.env
+.env.*
+mcp.local.json
+*.log
+.DS_Store
